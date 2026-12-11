@@ -229,6 +229,7 @@ def home():
     """)
 @app.route("/register", methods=["GET","POST"])
 def register():
+
     message = ""
 
     if request.method == "POST":
@@ -240,6 +241,7 @@ def register():
         elif len(password) < 8:
             message = "Password must be at least 8 characters"
         else:
+            create_db
             con = connect_db()
             try:
                 con.execute(
@@ -400,6 +402,7 @@ def delete_subject(subject_id):
 
     return redirect("/subjects")
 @app.route("/tasks", methods=["GET","POST"])
+@login_required
 
 def tasks():
     con = connect_db()
@@ -651,5 +654,5 @@ def progress():
 
 create_db()
 
-if __name__ == "_main_":
+if __name__ == "__main__":
     app.run()
